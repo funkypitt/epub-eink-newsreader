@@ -358,6 +358,8 @@
     <string name="credits">Pierre Gallaz · entwickelt mit Claude Code</string>
     <string name="sync_export_credentials">Zugangsdaten exportieren</string>
     <string name="sync_export_credentials_desc">Eine Datei, um ein anderes Gerät einzurichten — sie enthält das Passwort</string>
+    <string name="sync_export_saved">Gespeichert als %1$s</string>
+    <string name="sync_share_export">Diese Datei teilen…</string>
     <string name="sync_import_credentials">Zugangsdaten importieren</string>
     <string name="sync_import_credentials_desc">Eine Reader\'s-Zugangsdatendatei von einem anderen Gerät oder einer anderen App</string>
     <string name="sync_credentials_imported">Zugangsdaten importiert</string>

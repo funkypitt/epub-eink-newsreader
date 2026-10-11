@@ -356,6 +356,8 @@
     <string name="credits">Pierre Gallaz · desenvolvido com Claude Code</string>
     <string name="sync_export_credentials">Exportar credenciais</string>
     <string name="sync_export_credentials_desc">Um arquivo para configurar outro aparelho — contém a senha</string>
+    <string name="sync_export_saved">Salvo como %1$s</string>
+    <string name="sync_share_export">Compartilhar este arquivo…</string>
     <string name="sync_import_credentials">Importar credenciais</string>
     <string name="sync_import_credentials_desc">Um arquivo de credenciais Reader\'s de outro aparelho ou outro app</string>
     <string name="sync_credentials_imported">Credenciais importadas</string>

@@ -59,6 +59,8 @@ fun Dialog(
     description: String?,
     disableOnClick: Boolean = true,
     actionEnabled: Boolean?,
+    /** The action button's label; "OK" when not given. */
+    actionText: String? = null,
     onDismiss: () -> Unit,
     onAction: () -> Unit,
     secondaryAction: String? = null,
@@ -205,7 +207,7 @@ fun Dialog(
                                 enabled = actionEnabled == true && !actionClicked
                             ) {
                                 StyledText(
-                                    text = stringResource(id = R.string.ok),
+                                    text = actionText ?: stringResource(id = R.string.ok),
                                     style = MaterialTheme.typography.labelLarge.copy(
                                         color = if (actionEnabled == true) MaterialTheme.colorScheme.primary
                                         else MaterialTheme.colorScheme.primary.copy(0.5f)

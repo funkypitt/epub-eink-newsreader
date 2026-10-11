@@ -11,6 +11,7 @@ import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import dagger.hilt.android.HiltAndroidApp
 import ua.acclorite.book_story.core.crash.CrashHandler
+import ua.acclorite.book_story.data.credentials.CredentialsShare
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -22,6 +23,8 @@ class Application : Application(), Configuration.Provider {
     override fun onCreate() {
         super.onCreate()
         Thread.setDefaultUncaughtExceptionHandler(CrashHandler(this))
+        // the copy of the last exported credentials file holds a password: never kept across a start
+        CredentialsShare.cleanUp(this)
     }
 
     override val workManagerConfiguration: Configuration
