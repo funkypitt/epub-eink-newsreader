@@ -23,9 +23,11 @@ import ua.acclorite.book_story.ui.settings.sync.components.SyncEnabledOption
 import ua.acclorite.book_story.ui.settings.sync.components.SyncExportCredentialsOption
 import ua.acclorite.book_story.ui.settings.sync.components.SyncImportCredentialsOption
 import ua.acclorite.book_story.ui.settings.sync.components.SyncIntervalOption
+import ua.acclorite.book_story.ui.settings.sync.components.SyncKeepOption
 import ua.acclorite.book_story.ui.settings.sync.components.SyncNowOption
 import ua.acclorite.book_story.ui.settings.sync.components.SyncPasswordOption
 import ua.acclorite.book_story.ui.settings.sync.components.SyncShareLinkOption
+import ua.acclorite.book_story.ui.settings.sync.components.SyncStorageOption
 import ua.acclorite.book_story.ui.settings.sync.components.SyncUrlOption
 import ua.acclorite.book_story.ui.settings.sync.components.SyncUsernameOption
 
@@ -51,6 +53,19 @@ fun LazyListScope.SyncSettingsCategory(
 
     item {
         SyncNowOption()
+    }
+
+    item {
+        HorizontalDivider(Modifier.padding(horizontal = 18.dp, vertical = 8.dp))
+    }
+
+    // what is on the phone, and for how long
+    item {
+        SyncStorageOption()
+    }
+
+    item {
+        SyncKeepOption()
     }
 
     item {

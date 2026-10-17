@@ -91,6 +91,7 @@ data class BookInfoScreen(val bookId: Int) : Screen, Parcelable {
                 dismissDialog = screenModel::onEvent,
                 showChangeCoverBottomSheet = screenModel::onEvent,
                 showDetailsBottomSheet = screenModel::onEvent,
+                toggleKept = screenModel::onEvent,
                 showDeleteDialog = screenModel::onEvent,
                 actionDeleteDialog = screenModel::onEvent,
                 navigateToReader = screenModel::onEvent,

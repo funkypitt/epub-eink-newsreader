@@ -541,4 +541,17 @@
     <string name="sync_credentials_not_a_file">Not a Reader\'s credentials file</string>
     <string name="sync_credentials_nothing">This file holds nothing for Magazine Reader</string>
     <string name="sync_credentials_unreadable">The file cannot be read: %1$s</string>
+    <!-- issues kept on the phone; the old ones cleared -->
+    <string name="keep_on_phone">Keep on the phone</string>
+    <string name="kept_on_phone">Kept on the phone</string>
+    <string name="sync_storage">On the phone</string>
+    <string name="sync_storage_line">%1$d issues · %2$s · %3$d kept</string>
+    <string name="sync_forget_deleted">Forget the %1$d deleted issues</string>
+    <string name="sync_forget_deleted_desc">the next sync fetches them again</string>
+    <string name="sync_keep_option">Issues leave the phone</string>
+    <string name="sync_keep_never">never</string>
+    <string name="sync_keep_week">after a week</string>
+    <string name="sync_keep_month">after a month</string>
+    <string name="sync_keep_three_months">after three months</string>
+    <string name="sync_keep_desc">Synced issues older than that are deleted, unless kept on the phone (the issue\'s page). They do not come back at the next sync. Tap for the next span.</string>
 </resources>

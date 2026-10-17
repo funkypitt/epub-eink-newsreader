@@ -18,8 +18,8 @@ android {
         applicationId = "com.freedomfighter.magazinereader"
         minSdk = 26
         targetSdk = 36
-        versionCode = 43
-        versionName = "0.2.28-magazine"
+        versionCode = 44
+        versionName = "0.3.0-magazine"
 
         vectorDrawables {
             useSupportLibrary = true

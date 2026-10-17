@@ -30,6 +30,8 @@ data class Book(
 
     val lastOpened: Long?,
     val currentArticleHref: String? = null,
+    /** Kept on the phone: left where it is when old issues are cleared. */
+    val kept: Boolean = false,
 ) : Parcelable {
     companion object {
         val default = Book(

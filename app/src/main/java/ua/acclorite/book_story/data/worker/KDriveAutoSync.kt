@@ -40,6 +40,7 @@ class KDriveAutoSync @Inject constructor(
     @ApplicationContext private val context: Context,
     private val syncFromKDrive: SyncFromKDriveUseCase,
     private val settings: SettingsManager,
+    private val retention: IssueRetention,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val mutex = Mutex()
@@ -58,6 +59,8 @@ class KDriveAutoSync @Inject constructor(
     fun onAppOpened() {
         scope.launch {
             settings.initialized.first { it }
+            // old issues leave at the opening too, sync or no sync
+            runCatching { retention.run() }
             if (!settings.kdriveSyncEnabled.lastValue || !isConfigured()) return@launch
             val hours = settings.kdriveSyncIntervalHours.lastValue.toLong()
             if (hours > 0) KDriveSyncWorker.ensureScheduled(context, hours)
@@ -76,7 +79,7 @@ class KDriveAutoSync @Inject constructor(
         }
     }
 
-    /** Background worker. Null when another sync is already running. */
+    /** Background worker, "sync now" in the settings. Null when another sync is already running. */
     suspend fun run(): Result<SyncResult>? {
         if (!mutex.tryLock()) {
             logI(TAG, "Sync already running, skipped.")
@@ -87,6 +90,8 @@ class KDriveAutoSync @Inject constructor(
             return syncFromKDrive().onSuccess { result ->
                 settings.kdriveSyncLastTime.update(System.currentTimeMillis())
                 if (result.downloaded > 0) LibraryScreen.refreshListChannel.trySend(0)
+                // new issues in, old ones out
+                runCatching { retention.run() }
             }
         } finally {
             _isSyncing.value = false

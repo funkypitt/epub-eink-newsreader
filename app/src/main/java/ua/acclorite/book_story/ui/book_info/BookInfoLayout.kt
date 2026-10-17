@@ -31,6 +31,7 @@ fun BookInfoLayout(
     showTitleDialog: (BookInfoEvent.OnShowTitleDialog) -> Unit,
     showAuthorDialog: (BookInfoEvent.OnShowAuthorDialog) -> Unit,
     showDescriptionDialog: (BookInfoEvent.OnShowDescriptionDialog) -> Unit,
+    toggleKept: (BookInfoEvent.OnToggleKept) -> Unit,
     showDeleteDialog: (BookInfoEvent.OnShowDeleteDialog) -> Unit,
     navigateToReader: (BookInfoEvent.OnNavigateToReader) -> Unit
 ) {
@@ -64,6 +65,8 @@ fun BookInfoLayout(
         item {
             Spacer(Modifier.height(18.dp))
             BookInfoLayoutActions(
+                book = book,
+                toggleKept = toggleKept,
                 showDeleteDialog = showDeleteDialog
             )
         }

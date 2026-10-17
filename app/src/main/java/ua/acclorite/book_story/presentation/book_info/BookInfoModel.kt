@@ -270,6 +270,15 @@ class BookInfoModel @Inject constructor(
                     }
                 }
 
+                is BookInfoEvent.OnToggleKept -> {
+                    withContext(Dispatchers.Default) {
+                        val book = _state.value.book.copy(kept = !_state.value.book.kept)
+                        updateBookUseCase(book)
+                        _state.update { it.copy(book = book) }
+                        LibraryScreen.refreshListChannel.trySend(0)
+                    }
+                }
+
                 is BookInfoEvent.OnShowDeleteDialog -> {
                     _state.update {
                         it.copy(

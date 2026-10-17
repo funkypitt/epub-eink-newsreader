@@ -26,6 +26,7 @@ class BookMapperImpl @Inject constructor() : BookMapper {
             description = book.description,
             image = book.coverImage?.toString(),
             currentArticleHref = book.currentArticleHref,
+            kept = book.kept,
         )
     }
 
@@ -45,6 +46,7 @@ class BookMapperImpl @Inject constructor() : BookMapper {
             lastOpened = null,
             coverImage = bookEntity.image?.toUri(),
             currentArticleHref = bookEntity.currentArticleHref,
+            kept = bookEntity.kept,
         )
     }
 }

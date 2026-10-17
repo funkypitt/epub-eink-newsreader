@@ -235,7 +235,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        cacheDir.deleteRecursively()
+        // the cache goes with the app, not with a turn of the screen
+        if (isFinishing) cacheDir.deleteRecursively()
         super.onDestroy()
     }
 }

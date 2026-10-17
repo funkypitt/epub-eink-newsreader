@@ -33,6 +33,7 @@ fun BookInfoContent(
     actionDescriptionDialog: (BookInfoEvent.OnActionDescriptionDialog) -> Unit,
     showPathDialog: (BookInfoEvent.OnShowPathDialog) -> Unit,
     actionPathDialog: (BookInfoEvent.OnActionPathDialog) -> Unit,
+    toggleKept: (BookInfoEvent.OnToggleKept) -> Unit,
     showDeleteDialog: (BookInfoEvent.OnShowDeleteDialog) -> Unit,
     actionDeleteDialog: (BookInfoEvent.OnActionDeleteDialog) -> Unit,
     changeCover: (BookInfoEvent.OnChangeCover) -> Unit,
@@ -77,6 +78,7 @@ fun BookInfoContent(
         showDescriptionDialog = showDescriptionDialog,
         showChangeCoverBottomSheet = showChangeCoverBottomSheet,
         showDetailsBottomSheet = showDetailsBottomSheet,
+        toggleKept = toggleKept,
         showDeleteDialog = showDeleteDialog,
         navigateToReader = navigateToReader,
         navigateBack = navigateBack

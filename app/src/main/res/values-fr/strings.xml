@@ -363,4 +363,17 @@
     <string name="sync_credentials_not_a_file">Ce n\'est pas un fichier d\'identifiants Reader\'s</string>
     <string name="sync_credentials_nothing">Ce fichier ne contient rien pour Magazine Reader</string>
     <string name="sync_credentials_unreadable">Le fichier est illisible : %1$s</string>
+    <!-- issues kept on the phone; the old ones cleared -->
+    <string name="keep_on_phone">Garder sur le téléphone</string>
+    <string name="kept_on_phone">Gardé sur le téléphone</string>
+    <string name="sync_storage">Sur le téléphone</string>
+    <string name="sync_storage_line">%1$d numéros · %2$s · %3$d gardés</string>
+    <string name="sync_forget_deleted">Oublier les %1$d numéros supprimés</string>
+    <string name="sync_forget_deleted_desc">la prochaine synchronisation les récupère</string>
+    <string name="sync_keep_option">Les numéros quittent le téléphone</string>
+    <string name="sync_keep_never">jamais</string>
+    <string name="sync_keep_week">après une semaine</string>
+    <string name="sync_keep_month">après un mois</string>
+    <string name="sync_keep_three_months">après trois mois</string>
+    <string name="sync_keep_desc">Les numéros synchronisés plus anciens sont supprimés, sauf s\'ils sont gardés sur le téléphone (page du numéro). Ils ne reviennent pas à la prochaine synchronisation. Toucher pour la durée suivante.</string>
 </resources>

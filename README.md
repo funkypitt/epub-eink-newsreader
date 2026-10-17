@@ -15,8 +15,12 @@ A fork of [Book's Story](https://github.com/Acclorite/book-story).
   article's picture. Tap a card to read; the header goes to the previous article, the
   contents, the next.
 * New issues can be fetched from a WebDAV folder (kDrive, Nextcloud…): settings → sync. Files
-  already on the phone are skipped. The link or the account can be exported and imported as
-  the Reader's credentials file shared by the Reader's apps.
+  already on the phone are skipped, and so is an issue you deleted: deleting an issue removes
+  its file and it does not come back at the next sync (the sync settings can forget the
+  deleted ones, to fetch them again). The sync settings say what the issues take on the phone
+  and can let the synced ones leave by themselves after a week, a month or three months —
+  unless an issue is kept on the phone, from its page. The link or the account can be
+  exported and imported as the Reader's credentials file shared by the Reader's apps.
 * With the dark theme, the articles themselves are shown white on black, whatever colours the
   magazine asks for; pictures are left as they are.
 * The library, the themes and the settings come from Book's Story; the reading screen is this

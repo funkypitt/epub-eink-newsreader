@@ -215,6 +215,15 @@ class SettingsManager @Inject constructor(
         key = stringPreferencesKey("kdrive_sync_last_time"), default = 0L,
         serialize = { it.toString() }, deserialize = { it.toLongOrNull() ?: 0L }
     )
+    /** Days a synced issue stays on the phone before it leaves by itself; 0 = it stays. Issues kept on the phone always stay. */
+    val syncKeepDays = setting<Int, Int>(
+        key = intPreferencesKey("sync_keep_days"), default = 0
+    )
+    /** The file names (lowercase) of synced issues deleted here: a sync skips them, so a deleted issue does not come back. */
+    val syncDeletedNames = setting<List<String>, Set<String>>(
+        key = stringSetPreferencesKey("sync_deleted_names"), default = emptyList(),
+        serialize = { it.toSet() }, deserialize = { it.toList() }
+    )
     /* - - - - - - - - - - - - - - - - - - - - - - */
 
 

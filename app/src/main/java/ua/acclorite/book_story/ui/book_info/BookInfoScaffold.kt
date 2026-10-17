@@ -28,6 +28,7 @@ fun BookInfoScaffold(
     showTitleDialog: (BookInfoEvent.OnShowTitleDialog) -> Unit,
     showAuthorDialog: (BookInfoEvent.OnShowAuthorDialog) -> Unit,
     showDescriptionDialog: (BookInfoEvent.OnShowDescriptionDialog) -> Unit,
+    toggleKept: (BookInfoEvent.OnToggleKept) -> Unit,
     showDeleteDialog: (BookInfoEvent.OnShowDeleteDialog) -> Unit,
     navigateToReader: (BookInfoEvent.OnNavigateToReader) -> Unit,
     navigateBack: (BookInfoEvent.OnNavigateBack) -> Unit
@@ -55,6 +56,7 @@ fun BookInfoScaffold(
             showAuthorDialog = showAuthorDialog,
             showDescriptionDialog = showDescriptionDialog,
             showChangeCoverBottomSheet = showChangeCoverBottomSheet,
+            toggleKept = toggleKept,
             showDeleteDialog = showDeleteDialog,
             navigateToReader = navigateToReader
         )

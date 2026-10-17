@@ -1,6 +1,6 @@
 ePub Magazine reader (Magazine Reader) is an ePub reader for e-ink tablets, made to read daily newspapers and magazines delivered as ePub issues.
 
-Issues are grouped by magazine; tapping a magazine opens its latest issue and resumes the last-read article. New issues can be fetched from a WebDAV folder, so a daily pipeline can drop the day's papers on a server and the tablet picks them up.
+Issues are grouped by magazine; tapping a magazine opens its latest issue and resumes the last-read article. New issues can be fetched from a WebDAV folder, so a daily pipeline can drop the day's papers on a server and the tablet picks them up. A deleted issue does not come back; old issues can leave the phone by themselves after a week, a month or three months, unless kept.
 
 The reader is a fork of Book's Story by Acclorite, a free and open-source Material You eBook reader built with Jetpack Compose, adapted for periodicals and e-paper screens.
 

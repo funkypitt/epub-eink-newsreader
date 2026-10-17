@@ -28,6 +28,7 @@ object AppModule {
             BookDatabase::class.java,
             "book_db"
         )
+            .addMigrations(BookDatabase.MIGRATION_18_19)
             .fallbackToDestructiveMigration(true)
             .allowMainThreadQueries()
             .build()

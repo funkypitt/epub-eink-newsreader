@@ -22,4 +22,6 @@ data class BookEntity(
     val progress: Float,
     val image: String? = null,
     @ColumnInfo(defaultValue = "NULL") val currentArticleHref: String? = null,
+    /** Kept on the phone: left where it is when old issues are cleared. */
+    @ColumnInfo(defaultValue = "0") val kept: Boolean = false,
 )

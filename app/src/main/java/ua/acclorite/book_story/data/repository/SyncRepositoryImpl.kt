@@ -73,8 +73,8 @@ class SyncRepositoryImpl @Inject constructor(
 
         logI(TAG, "Found ${epubs.size} remote EPUBs")
 
-        val knownNames = getKnownNames()
-        val newEpubs = epubs.filter { it.name.lowercase() !in knownNames }
+        val knownNames = getKnownNames() + settingsManager.syncDeletedNames.lastValue
+        val newEpubs = epubs.filter { safeName(it.name).lowercase() !in knownNames }
 
         logI(TAG, "${newEpubs.size} new EPUBs to download")
 
@@ -82,7 +82,7 @@ class SyncRepositoryImpl @Inject constructor(
         var failed = 0
 
         for (remote in newEpubs) {
-            val destination = File(syncDir, remote.name)
+            val destination = File(syncDir, safeName(remote.name))
             val result = kdriveClient.downloadFile(config, remote.href, destination)
             if (result.isSuccess && importEpubFile(destination)) {
                 downloaded++
@@ -112,8 +112,8 @@ class SyncRepositoryImpl @Inject constructor(
 
         logI(TAG, "Found ${epubs.size} remote EPUBs")
 
-        val knownNames = getKnownNames()
-        val newEpubs = epubs.filter { it.name.lowercase() !in knownNames }
+        val knownNames = getKnownNames() + settingsManager.syncDeletedNames.lastValue
+        val newEpubs = epubs.filter { safeName(it.name).lowercase() !in knownNames }
 
         logI(TAG, "${newEpubs.size} new EPUBs to download")
 
@@ -121,7 +121,7 @@ class SyncRepositoryImpl @Inject constructor(
         var failed = 0
 
         for (remote in newEpubs) {
-            val destination = File(syncDir, remote.name)
+            val destination = File(syncDir, safeName(remote.name))
             val result = webDavClient.downloadFile(remote.href, username, password, destination)
             if (result.isSuccess && importEpubFile(destination)) {
                 downloaded++
@@ -140,6 +140,10 @@ class SyncRepositoryImpl @Inject constructor(
                 && it.name.endsWith(".epub", ignoreCase = true)
                 && !it.name.contains("_blacklisted_")
     }
+
+    /** A remote name as a file name of the sync folder: never a path. Names already on the phone are untouched by this. */
+    private fun safeName(name: String): String =
+        name.replace('/', '_').replace('\\', '_').let { if (it == "." || it == "..") "_$it" else it }
 
     private suspend fun getKnownNames(): Set<String> {
         val existingBooks = bookRepository.searchBooks("").getOrDefault(emptyList())

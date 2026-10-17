@@ -52,6 +52,9 @@ sealed class BookInfoEvent {
         val path: String
     ) : BookInfoEvent()
 
+    /** Kept on the phone, or no longer: left where it is when old issues are cleared. */
+    data object OnToggleKept : BookInfoEvent()
+
     data object OnShowDeleteDialog : BookInfoEvent()
 
     data object OnActionDeleteDialog : BookInfoEvent()
