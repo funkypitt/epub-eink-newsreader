@@ -1,6 +1,6 @@
 # ePub Magazine Reader
 
-> **No longer updated (December 2026).** This app is no longer developed and receives no fixes. Its last version, 0.3.0, stays available in the releases and in the F-Droid repository; the source stays here under its licence.
+> **No longer updated (December 2026).** This app is no longer developed and receives no fixes. Its last version, 0.3.0, stays available in the releases; the source stays here under its licence.
 
 Reads the day's newspapers and magazines delivered as EPUB — by Calibre's news recipes or a
 generator of your own. An issue opens as a contents page, one card per article by section,
